@@ -12,7 +12,7 @@ const ESPACO_FAIXA = 8
 const percentual = (parte: number, todo: number) => (todo > 0 ? Math.round((parte / todo) * 100) : 0)
 
 function calcular(integracoes: IntegracaoResumo[]) {
-  const porSituacao = { S: 0, N: 0, D: 0 }
+  const porSituacao = { S: 0, N: 0, D: 0, B: 0 }
   const todasPlataformas = new Set<string>()
   const ativasPorPlataforma = new Map<string, number>()
   const lojistas = new Set<number>()
@@ -294,7 +294,7 @@ export function RelatorioIntegracoes({
   const { porSituacao, plataformas, total: todas } = dados
   return (
     <div className="mb-6 space-y-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <CartaoResumo
           rotulo="Total de integrações"
           valor={todas}
@@ -311,6 +311,16 @@ export function RelatorioIntegracoes({
           icone={<IconeCheckCirculo />}
           selecionado={situacao === 'S'}
           aoClicar={() => aoFiltrarSituacao(situacao === 'S' ? '' : 'S')}
+        />
+        <CartaoResumo
+          rotulo="Beta"
+          valor={porSituacao.B}
+          destaque={porSituacao.B > 0}
+          tom="atencao"
+          legenda={`${percentual(porSituacao.B, todas)}% do total`}
+          icone={<IconeRaio />}
+          selecionado={situacao === 'B'}
+          aoClicar={() => aoFiltrarSituacao(situacao === 'B' ? '' : 'B')}
         />
         <CartaoResumo
           rotulo="Em desenvolvimento"

@@ -4,19 +4,23 @@
 export type Plataforma = string
 
 /**
- * Situação de uma integração (CADINT.INT_ATIVO_): S ativo, N inativo, D em desenvolvimento. O código só trafega
+ * Situação de uma integração (CADINT.INT_ATIVO_): S ativo, N inativo, D em desenvolvimento, B beta. O código só trafega
  * entre a tela e a API — quem lê a tela vê sempre o rótulo, nunca a sigla.
  */
-export type SituacaoIntegracao = 'S' | 'N' | 'D'
+export type SituacaoIntegracao = 'S' | 'N' | 'D' | 'B'
 
 export const ROTULO_SITUACAO: Record<SituacaoIntegracao, string> = {
   S: 'ATIVO',
   N: 'INATIVO',
   D: 'EM DESENVOLVIMENTO',
+  B: 'BETA',
 }
 
+/** Situações que só DEV e ADM definem (e só eles tiram delas): o USR só alterna entre ATIVO e INATIVO. */
+export const SITUACOES_RESTRITAS: SituacaoIntegracao[] = ['D', 'B']
+
 /** Ordem em que as situações aparecem nos seletores. */
-export const SITUACOES: SituacaoIntegracao[] = ['S', 'N', 'D']
+export const SITUACOES: SituacaoIntegracao[] = ['S', 'B', 'N', 'D']
 
 /** Item do GET /clientes. */
 export interface ClienteResumo {

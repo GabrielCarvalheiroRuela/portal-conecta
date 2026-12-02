@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ApiError, apiGet, apiPatch, ehAdmin, temPerfil } from '../services/api'
 import {
   SITUACOES,
+  SITUACOES_RESTRITAS,
   type DadosEdicaoIntegracao,
   type DadosSituacaoIntegracao,
   type DadosWebserviceIntegracao,
@@ -101,8 +102,8 @@ const FOCAVEIS =
 /**
  * Popup de configuração de uma integração, aberto pela engrenagem da lista, para qualquer usuário.
  *
- * Todos alteram a situação pelo botão colorido do cabeçalho (ATIVO, INATIVO, EM DESENVOLVIMENTO). O USR só alterna
- * entre ATIVO e INATIVO; DEV e ADM também usam EM DESENVOLVIMENTO. Todos alteram o webservice do ERP: quem não é ADM
+ * Todos alteram a situação pelo botão colorido do cabeçalho (ATIVO, INATIVO, EM DESENVOLVIMENTO, BETA). O USR só alterna
+ * entre ATIVO e INATIVO; DEV e ADM também usam EM DESENVOLVIMENTO e BETA. Todos alteram o webservice do ERP: quem não é ADM
  * edita o valor da linha da lista e grava pelo PATCH .../webservice, que não devolve segredo. URL da API e chave privada
  * são só do ADM: para os demais perfis esses campos nem aparecem, e a chave privada nem é carregada. A API confere o
  * perfil de novo (403) e registra cada alteração no LOGINT. Só o que mudou vai para a API.
@@ -110,7 +111,7 @@ const FOCAVEIS =
 export function ModalEditarIntegracao({ integracao, aoFechar, aoSalvar }: Props) {
   // Esconder o que não é do perfil é conforto: a API responde 403 a quem tentar a rota por fora.
   const admin = ehAdmin()
-  const podeEmDesenvolvimento = temPerfil('DEV')
+  const podeSituacaoRestrita = temPerfil('DEV')
 
   const [erroCarga, setErroCarga] = useState<string | null>(null)
   /** O que está gravado, no formato do formulário. O ADM espera a API; os demais partem da linha da lista. */
@@ -126,9 +127,9 @@ export function ModalEditarIntegracao({ integracao, aoFechar, aoSalvar }: Props)
   const dialogo = useRef<HTMLDivElement>(null)
 
   const alterados = useMemo(() => (original && form ? camposAlterados(original, form) : []), [original, form])
-  // O USR só alterna entre ATIVO e INATIVO: não vê EM DESENVOLVIMENTO e, se a integração já está nela, o botão só exibe.
-  const situacaoTravada = !podeEmDesenvolvimento && situacaoGravada === 'D'
-  const opcoesSituacao = SITUACOES.filter((codigo) => codigo !== 'D' || podeEmDesenvolvimento)
+  // O USR só alterna entre ATIVO e INATIVO: não vê EM DESENVOLVIMENTO nem BETA e, se a integração já está numa delas, o botão só exibe.
+  const situacaoTravada = !podeSituacaoRestrita && SITUACOES_RESTRITAS.includes(situacaoGravada)
+  const opcoesSituacao = SITUACOES.filter((codigo) => podeSituacaoRestrita || !SITUACOES_RESTRITAS.includes(codigo))
   const mudouSituacao = situacao !== situacaoGravada
   const temAlteracao = alterados.length > 0 || mudouSituacao
   const rotulosAlterados = [

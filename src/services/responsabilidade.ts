@@ -63,8 +63,8 @@ export const VISOES: readonly DefinicaoVisao[] = [
   {
     id: 'usuarios',
     rotulo: 'Cliente',
-    dica: 'Erros do cliente (2) e da plataforma externa (4)',
-    responsabilidades: [2, 4],
+    dica: 'Erros do cliente (2), da plataforma externa (4) e ainda sem classificação (0)',
+    responsabilidades: [2, 4, 0],
     perfilMinimo: 'USR',
   },
   {
@@ -78,7 +78,7 @@ export const VISOES: readonly DefinicaoVisao[] = [
 
 /**
  * As visões que o perfil da sessão enxerga. DEV e ADM escolhem entre **Dev**, **Cliente** e **Todos**. O USR não escolhe
- * nada: só tem "Cliente" (2 e 4, o que a API também impõe), e a tela mostra direto o que ele pode ver, sem seletor.
+ * nada: só tem "Cliente" (0, 2 e 4, o que a API também impõe), e a tela mostra direto o que ele pode ver, sem seletor.
  */
 export function visoesDoPerfil(): DefinicaoVisao[] {
   return VISOES.filter((v) => temPerfil(v.perfilMinimo))
@@ -90,7 +90,7 @@ export function visaoInicial(): Visao {
 
 /**
  * O que o GET /erros/contagem devolve: quantos erros há em cada responsabilidade, para produtos e para pedidos.
- * A chave é a responsabilidade (0 a 4); o USR só recebe 2 e 4.
+ * A chave é a responsabilidade (0 a 4); o USR só recebe 0, 2 e 4.
  */
 export interface ContagemErros {
   produtos: Record<string, number>

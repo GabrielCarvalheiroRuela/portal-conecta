@@ -115,6 +115,11 @@ export const TOM_SITUACAO: Record<SituacaoIntegracao, { chip: string; ponto: str
     ponto: 'bg-amber-500',
     hover: 'hover:bg-amber-100 hover:ring-amber-600/40',
   },
+  B: {
+    chip: 'bg-violet-50 text-violet-700 ring-violet-600/20',
+    ponto: 'bg-violet-500',
+    hover: 'hover:bg-violet-100 hover:ring-violet-600/40',
+  },
 }
 
 export function EtiquetaSituacao({ situacao }: { situacao: SituacaoIntegracao }) {

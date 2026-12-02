@@ -606,7 +606,7 @@ export function Monitoramento() {
 
   const cabecalho = (
     <>
-      <div className="grid w-full grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1.5 sm:grid-cols-4 xl:grid-flow-col xl:grid-cols-none xl:auto-cols-[minmax(0,1fr)]" role="tablist">
+      <div className="grid w-full grid-cols-2 gap-1.5 rounded-lg bg-slate-100 p-1.5 dark:bg-slate-50 dark:ring-1 dark:ring-inset dark:ring-brand-500/10 sm:grid-cols-4 xl:grid-flow-col xl:grid-cols-none xl:auto-cols-[minmax(0,1fr)]" role="tablist">
         {abas.map(({ id, rotulo, contador, icone, tom, dica }) => {
           const ativa = subAba === id
           return (
@@ -619,8 +619,8 @@ export function Monitoramento() {
               title={dica}
               className={`relative flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md px-1.5 text-center text-[11px] font-medium leading-tight ring-1 ring-inset transition-all duration-150 ${
                 ativa
-                  ? 'bg-surface text-slate-900 shadow-soft ring-black/10 dark:bg-slate-200 dark:ring-white/15'
-                  : 'text-slate-500 ring-black/5 hover:bg-surface/60 hover:text-slate-800 hover:ring-black/10 dark:ring-white/[0.07] dark:hover:ring-white/15'
+                  ? 'bg-surface text-slate-900 shadow-soft ring-black/10 dark:bg-brand-100 dark:ring-brand-500/50'
+                  : 'text-slate-500 ring-black/5 hover:bg-surface/60 hover:text-slate-800 hover:ring-black/10 dark:bg-surface dark:ring-brand-500/10 dark:hover:bg-brand-50 dark:hover:ring-brand-500/30'
               }`}
             >
               <span className={`h-3.5 w-3.5 ${ativa ? 'text-brand-600' : ''}`}>{icone}</span>
@@ -629,7 +629,9 @@ export function Monitoramento() {
               <span
                 className={`absolute right-1 top-1 min-w-[1.1rem] rounded-full px-1 text-center text-[10px] leading-4 font-semibold tabular-nums ${
                   contador === 0
-                    ? 'bg-slate-200/70 text-slate-500'
+                    ? ativa
+                      ? 'bg-emerald-500 text-white'
+                      : 'bg-emerald-100 text-emerald-700'
                     : tom === 'atencao'
                       ? ativa
                         ? 'bg-amber-500 text-white'

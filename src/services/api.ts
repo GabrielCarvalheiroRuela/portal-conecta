@@ -7,7 +7,7 @@ import type { ErroApi } from '../types/integracao'
  * POST /Autenticar/google, pelo JWT do Monint. Nenhuma senha passa por aqui.
  *
  * O JWT fica em sessionStorage — sobrevive a um F5 e morre junto com a aba. Quando ele expira (a
- * API emite com 2h), a sessão cai e a tela volta ao login; clicar no botão do Google resolve sem
+ * API emite até a próxima sexta-feira às 22h), a sessão cai e a tela volta ao login; clicar no botão do Google resolve sem
  * digitar nada, porque a sessão da pessoa no Google continua ativa.
  *
  * O POST /Autenticar por usuário e senha continua existindo na API para o n8n, mas esta tela não
