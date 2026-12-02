@@ -21,10 +21,11 @@ const DESCRICAO: Record<SituacaoIntegracao, string> = {
   S: 'Responde ao n8n',
   N: 'Pausada, não responde ao n8n',
   D: 'Em construção, não responde ao n8n',
+  B: 'Em teste com o cliente, responde ao n8n',
 }
 
 /**
- * Botão de situação do cabeçalho do popup: o rótulo colorido (verde ATIVO, cinza INATIVO, amarelo EM DESENVOLVIMENTO)
+ * Botão de situação do cabeçalho do popup: o rótulo colorido (verde ATIVO, cinza INATIVO, amarelo EM DESENVOLVIMENTO, roxo BETA)
  * que abre um menu para escolher a nova. Escolher só marca a mudança — quem grava é o "Salvar alterações" do popup.
  *
  * Teclado: Enter/Espaço/seta abre; setas movem; Enter escolhe; Esc fecha o menu sem fechar o popup.

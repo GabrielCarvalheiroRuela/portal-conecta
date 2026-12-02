@@ -50,7 +50,7 @@ function normalizar(texto: string): string {
 }
 
 /**
- * Consulta das integrações cadastradas. A situação (ATIVO, INATIVO, EM DESENVOLVIMENTO) é só exibição aqui: quem altera
+ * Consulta das integrações cadastradas. A situação (ATIVO, BETA, INATIVO, EM DESENVOLVIMENTO) é só exibição aqui: quem altera
  * é o popup da engrenagem, aberto por qualquer usuário (ver ModalEditarIntegracao, que decide o que cada perfil edita).
  *
  * A lista usa o GET /integracoes sem incluirCredenciais, então nenhum segredo trafega até aqui: a
@@ -92,7 +92,7 @@ export function ListaIntegracoes({ versao = 0 }: Props) {
       parametros.set('plataforma', plataforma)
     }
     if (ativo) {
-      parametros.set('ativo', ativo)
+      parametros.set('status', ativo)
     }
     const query = parametros.toString()
 
